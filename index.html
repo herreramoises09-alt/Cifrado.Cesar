@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Cifrado César</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fff;
+      color: red;
+      text-align: center;
+      padding: 50px;
+    }
+    h1 {
+      color: red;
+    }
+    textarea, input {
+      width: 80%;
+      margin: 10px 0;
+      padding: 10px;
+      border: 2px solid red;
+      border-radius: 8px;
+      color: red;
+      background-color: #fff;
+      font-size: 16px;
+    }
+    button {
+      margin: 10px;
+      padding: 10px 20px;
+      background-color: red;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background-color: darkred;
+    }
+    #resultado {
+      margin-top: 20px;
+      padding: 15px;
+      border: 2px dashed red;
+      border-radius: 8px;
+      min-height: 50px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Cifrado César</h1>
+  <textarea id="mensaje" rows="4" placeholder="Escribe tu mensaje aquí..."></textarea><br>
+  <input type="number" id="desplazamiento" placeholder="Desplazamiento (ej: 3)"><br>
+  <button onclick="cifrar()">Cifrar</button>
+  <button onclick="descifrar()">Descifrar</button>
+
+  <div id="resultado">El resultado aparecerá aquí...</div>
+
+  <script>
+    function cifradoCesar(texto, desplazamiento) {
+      let resultado = "";
+      for (let i = 0; i < texto.length; i++) {
+        let c = texto.charCodeAt(i);
+
+        // Mayúsculas
+        if (c >= 65 && c <= 90) {
+          resultado += String.fromCharCode((c - 65 + desplazamiento) % 26 + 65);
+        }
+        // Minúsculas
+        else if (c >= 97 && c <= 122) {
+          resultado += String.fromCharCode((c - 97 + desplazamiento) % 26 + 97);
+        }
+        // Otros caracteres (se dejan igual)
+        else {
+          resultado += texto.charAt(i);
+        }
+      }
+      return resultado;
+    }
+
+    function cifrar() {
+      let texto = document.getElementById("mensaje").value;
+      let desplazamiento = parseInt(document.getElementById("desplazamiento").value);
+      if (isNaN(desplazamiento)) desplazamiento = 0;
+      let resultado = cifradoCesar(texto, desplazamiento);
+      document.getElementById("resultado").innerText = resultado;
+    }
+
+    function descifrar() {
+      let texto = document.getElementById("mensaje").value;
+      let desplazamiento = parseInt(document.getElementById("desplazamiento").value);
+      if (isNaN(desplazamiento)) desplazamiento = 0;
+      let resultado = cifradoCesar(texto, (26 - desplazamiento) % 26);
+      document.getElementById("resultado").innerText = resultado;
+    }
+  </script>
+</body>
+</html>
